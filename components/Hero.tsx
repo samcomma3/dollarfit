@@ -1,115 +1,115 @@
 "use client";
 
-import { ArrowDownRight, ShieldCheck } from "lucide-react";
-import { CampaignConfig, CampaignType } from "@/lib/campaigns";
+import { ArrowRight } from "lucide-react";
+import { CampaignConfig } from "@/lib/campaigns";
 
 interface HeroProps {
   campaign: CampaignConfig;
-  onSelectType: (type: CampaignType) => void;
-  onScrollToForm: () => void;
+  onCtaClick: () => void;
 }
 
-const QUICK_TABS: { key: CampaignType; label: string }[] = [
-  { key: "default", label: "전체" },
-  { key: "30s", label: "30대" },
-  { key: "40s", label: "40대" },
-  { key: "50s", label: "50대" },
-  { key: "60s", label: "60대" },
-];
-
-export default function Hero({ campaign, onSelectType, onScrollToForm }: HeroProps) {
+export default function Hero({ campaign, onCtaClick }: HeroProps) {
   return (
-    <header className="relative overflow-hidden bg-slate-950 text-white">
-      {/* 상단 고정 네비게이션 */}
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4 border-b border-white/10">
-        <div className="flex items-center gap-2">
-          <span className="text-lg font-extrabold tracking-tight text-white">
-            Dollar<span className="text-amber-400">Fit.</span>
+    <section className="relative overflow-hidden bg-[#0B1221] px-5 pb-12 pt-6 text-white sm:pb-16 sm:pt-8">
+      <div className="pointer-events-none absolute -top-24 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-amber-400/10 blur-3xl" />
+
+      <div className="relative mx-auto max-w-md sm:max-w-lg">
+        <header className="flex items-center justify-between border-b border-white/10 pb-4">
+          <span className="text-xl font-black tracking-tight text-white">
+            DollarFit<span className="text-amber-400">.</span>
           </span>
-          <span className="rounded bg-white/10 px-2 py-0.5 text-[11px] font-medium text-slate-300">
-            재무·연금설계
+          <span className="text-[11px] font-bold tracking-[0.18em] text-slate-400">
+            {campaign.badge}
           </span>
-        </div>
-        <button
-          type="button"
-          onClick={onScrollToForm}
-          className="rounded-full bg-amber-400 px-3.5 py-1.5 text-xs font-bold text-slate-950 transition hover:bg-amber-300 active:scale-95"
-        >
-          무료 진단 신청
-        </button>
-      </div>
+        </header>
 
-      {/* 본문 히어로 */}
-      <div className="mx-auto max-w-5xl px-5 pt-8 pb-12 md:py-16">
-        {/* 연령별 빠른 전환 체험 바 (URL ?type= 연동) */}
-        <div className="mb-6 flex items-center gap-1.5 overflow-x-auto pb-1">
-          <span className="mr-1 shrink-0 text-[11px] text-slate-400">맞춤 보기:</span>
-          {QUICK_TABS.map((tab) => {
-            const active = campaign.key === tab.key;
-            return (
-              <button
-                key={tab.key}
-                type="button"
-                onClick={() => onSelectType(tab.key)}
-                className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold transition ${
-                  active
-                    ? "bg-amber-400 text-slate-950"
-                    : "bg-white/10 text-slate-300 hover:bg-white/20"
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
+        <p className="mt-7 text-sm font-semibold text-amber-300">{campaign.eyebrow}</p>
 
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-[11px] font-semibold tracking-wider text-amber-300">
-          <ShieldCheck className="h-3.5 w-3.5" />
-          {campaign.badge}
-        </div>
-
-        <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl md:text-5xl">
-          {campaign.headlineLines.map((line, idx) => (
-            <span key={idx} className="block">
-              {line}
-            </span>
-          ))}
+        <h1 className="mt-2 whitespace-pre-line text-[34px] font-extrabold leading-[1.22] tracking-tight text-white sm:text-[42px]">
+          {campaign.headlineTop}{" "}
+          <span className="mt-1 block text-amber-400">{campaign.headlineHighlight}</span>
         </h1>
 
-        <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+        <div className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-slate-900 to-[#070B14] p-5 shadow-2xl">
+          <div className="relative mx-auto flex h-40 max-w-xs items-center justify-center">
+            <div className="relative h-28 w-64">
+              <div className="absolute inset-x-1 top-3 h-24 rounded-md border border-emerald-900/60 bg-[#9AB09A] shadow-md" />
+              <div className="absolute inset-x-0.5 top-1.5 h-24 rounded-md border border-emerald-900/60 bg-[#B3C7B2] shadow-md" />
+              <div className="relative flex h-24 w-full items-center justify-between rounded-md border-2 border-[#3E5844] bg-[#C9D8C5] px-4 text-[#1E3324] shadow-lg">
+                <div className="flex h-full flex-col justify-between py-2">
+                  <span className="font-serif text-xs font-black tracking-tighter">100</span>
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#3E5844]/40 bg-[#B7C9B3]/70 text-[9px] font-bold">
+                    USA
+                  </div>
+                  <span className="font-serif text-sm font-black tracking-tighter">100</span>
+                </div>
+
+                <div className="flex flex-col items-center">
+                  <span className="text-[7px] font-extrabold tracking-[0.2em] text-[#283E2E]">
+                    FEDERAL RESERVE NOTE
+                  </span>
+                  <div className="my-1 flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#3E5844]/70 bg-[#B2C4AE]">
+                    <span className="font-serif text-lg font-black text-[#243829]">$100</span>
+                  </div>
+                  <span className="text-[7px] font-bold tracking-widest text-[#283E2E]">
+                    ONE HUNDRED DOLLARS
+                  </span>
+                </div>
+
+                <div className="h-full w-3 bg-gradient-to-b from-sky-700/75 via-blue-800/85 to-sky-700/75" />
+
+                <div className="flex h-full flex-col items-end justify-between py-2">
+                  <span className="font-serif text-sm font-black tracking-tighter">100</span>
+                  <span className="rounded border border-[#3E5844]/50 px-1 text-[8px] font-extrabold">
+                    USD
+                  </span>
+                  <span className="font-serif text-xs font-black tracking-tighter">100</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p className="mt-6 whitespace-pre-line text-base font-medium leading-relaxed text-slate-200 sm:text-lg">
           {campaign.subheadline}
         </p>
 
-        {/* 핵심 키워드 뱃지 */}
-        <div className="mt-6 grid grid-cols-3 gap-2 max-w-md">
-          <div className="rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-center">
-            <p className="text-[11px] text-slate-400">통화 분산</p>
-            <p className="mt-0.5 text-xs font-bold text-white">달러 자산 비중</p>
+        <div className="mt-6 rounded-2xl border border-white/15 bg-[#121C30] p-5 shadow-lg">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-bold tracking-[0.16em] text-amber-300/90">
+              MY DOLLAR GOAL
+            </span>
+            <span className="rounded-full bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">
+              목표 달성 플랜
+            </span>
           </div>
-          <div className="rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-center">
-            <p className="text-[11px] text-slate-400">세후 효율</p>
-            <p className="mt-0.5 text-xs font-bold text-white">비과세 요건 점검</p>
+
+          <div className="mt-2 text-4xl font-black tracking-tight text-white sm:text-[42px]">
+            $100,000
           </div>
-          <div className="rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-center">
-            <p className="text-[11px] text-slate-400">현금흐름</p>
-            <p className="mt-0.5 text-xs font-bold text-white">1:1 재무컨설팅</p>
+
+          <div className="mt-3.5 h-1.5 w-full rounded-full bg-white/10">
+            <div className="relative h-1.5 w-1/4 rounded-full bg-amber-400">
+              <span className="absolute -right-1.5 -top-1 h-3.5 w-3.5 rounded-full border-2 border-[#121C30] bg-amber-300 shadow" />
+            </div>
           </div>
+
+          <p className="mt-3 text-xs font-medium text-slate-400">{campaign.goalCaption}</p>
         </div>
 
-        <div className="mt-7">
-          <button
-            type="button"
-            onClick={onScrollToForm}
-            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-2xl bg-amber-400 px-6 py-4 text-base font-extrabold text-slate-950 shadow-lg shadow-amber-400/20 transition hover:bg-amber-300 active:scale-[0.99]"
-          >
-            {campaign.ctaText}
-            <ArrowDownRight className="h-5 w-5" />
-          </button>
-          <p className="mt-2.5 text-[11px] text-slate-400">
-            * 환율 변동에 따른 원화 환산 손실 및 중도 해지 시 원금 손실이 발생할 수 있습니다.
-          </p>
-        </div>
+        <button
+          type="button"
+          onClick={onCtaClick}
+          className="mt-6 flex w-full items-center justify-center gap-2 rounded-2xl bg-amber-400 px-6 py-4 text-base font-extrabold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-300 active:scale-[0.99]"
+        >
+          <span>{campaign.ctaText}</span>
+          <ArrowRight className="h-5 w-5" />
+        </button>
+
+        <p className="mt-3 text-center text-[11px] leading-relaxed text-slate-400">
+          달러연금보험 상담 안내 · 목표금액은 예시이며 수익 및 달성 금액을 보장하지 않습니다.
+        </p>
       </div>
-    </header>
+    </section>
   );
 }

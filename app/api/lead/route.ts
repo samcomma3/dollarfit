@@ -81,30 +81,24 @@ async function sendLeadEmail(payload: LeadPayload): Promise<{ ok: boolean; error
     const safeBirth = escapeHtml(payload.birthDate || "미입력");
     const safeBudget = escapeHtml(payload.monthlyBudget || "미선택");
     const safePeriod = escapeHtml(payload.paymentPeriod || "미선택");
-    const safePurpose = escapeHtml(payload.purpose || "기본 달러 연금 상담");
+    const safePurpose = escapeHtml(payload.purpose || "목돈 마련 및 절세·비과세");
     const safeTime = escapeHtml(payload.consultTime || "언제나 가능");
     const safeCampaign = escapeHtml(payload.campaignType || "default");
-    const safeDiagnosis = escapeHtml(
-      payload.diagnosisSelected && payload.diagnosisSelected.length > 0
-        ? payload.diagnosisSelected.join(", ")
-        : "선택 없음"
-    );
 
     await transporter.sendMail({
       from: `"DollarFit 상담알림" <${user}>`,
       to: recipients,
-      subject: `[DollarFit 신규 상담] ${payload.name}님 (${payload.monthlyBudget || "금액미정"})`,
+      subject: `[DollarFit 10만달러 플랜] ${payload.name}님 (${payload.monthlyBudget || "금액미정"})`,
       html: `
         <div style="font-family: 'Malgun Gothic', sans-serif; line-height: 1.65; color: #111827; max-width: 560px;">
-          <h2 style="margin-bottom: 12px;">신규 달러연금 · 재무컨설팅 상담 신청</h2>
+          <h2 style="margin-bottom: 12px;">신규 달러연금 · 10만 달러 플랜 신청</h2>
           <p><strong>성함:</strong> ${safeName}</p>
           <p><strong>연락처:</strong> ${safePhone}</p>
           <p><strong>성별 / 생년월일:</strong> ${safeGender} / ${safeBirth}</p>
           <p><strong>희망 월 납입금액:</strong> ${safeBudget}</p>
           <p><strong>희망 납입기간:</strong> ${safePeriod}</p>
-          <p><strong>관심 영역:</strong> ${safePurpose}</p>
-          <p><strong>상담 희망 시간:</strong> ${safeTime}</p>
-          <p><strong>재무진단 체크:</strong> ${safeDiagnosis}</p>
+          <p><strong>주요 목표:</strong> ${safePurpose}</p>
+          <p><strong>안내 희망 시간:</strong> ${safeTime}</p>
           <hr style="margin: 16px 0; border: none; border-top: 1px solid #e5e7eb;" />
           <p><strong>유입 타입:</strong> ${safeCampaign}</p>
           <p><strong>UTM:</strong> source=${escapeHtml(payload.utmSource || "-")} / medium=${escapeHtml(payload.utmMedium || "-")} / campaign=${escapeHtml(payload.utmCampaign || "-")}</p>
@@ -144,7 +138,6 @@ export async function POST(req: NextRequest) {
       paymentPeriod: (body.paymentPeriod ?? "").trim(),
       purpose: (body.purpose ?? "").trim(),
       consultTime: (body.consultTime ?? "").trim(),
-      diagnosisSelected: Array.isArray(body.diagnosisSelected) ? body.diagnosisSelected : [],
       campaignType: (body.campaignType ?? "default").trim(),
       utmSource: (body.utmSource ?? "").trim(),
       utmMedium: (body.utmMedium ?? "").trim(),

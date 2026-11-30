@@ -7,7 +7,6 @@ export interface LeadPayload {
   paymentPeriod?: string;
   purpose?: string;
   consultTime?: string;
-  diagnosisSelected?: string[];
   campaignType?: string;
   utmSource?: string;
   utmMedium?: string;
@@ -44,7 +43,6 @@ export function formatPhoneDisplay(rawPhone: string): string {
   return rawPhone.trim();
 }
 
-// 입력 중 실시간 010-0000-0000 하이픈 포맷팅
 export function formatPhoneInput(rawValue: string): string {
   const digits = normalizePhone(rawValue).slice(0, 11);
   if (digits.length <= 3) return digits;
@@ -73,6 +71,6 @@ export function validateLeadPayload(data: Partial<LeadPayload>): ValidationResul
 
   return {
     valid: true,
-    normalizedPhone: formatPhoneDisplay(digits), // 010-0000-0000 형태로 반환
+    normalizedPhone: formatPhoneDisplay(digits),
   };
 }
