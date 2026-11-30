@@ -99,12 +99,12 @@ const LeadForm = forwardRef<HTMLElement, LeadFormProps>(({ campaign, onSuccess }
   return (
     <section ref={ref} id="lead-form" className="bg-slate-100 px-4 py-12 sm:px-5">
       <div className="mx-auto max-w-xl rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <p className="text-xs font-bold tracking-wider text-amber-700">MY $100,000 PLAN</p>
+        <p className="text-xs font-bold tracking-wider text-amber-700">1:1 DOLLAR PLAN</p>
         <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900">
-          나만의 10만 달러 모으기 플랜 확인
+          10만 달러 모으기 맞춤 상담 신청
         </h2>
         <p className="mt-1.5 text-sm text-slate-600">
-          성함·연락처와 희망 조건만 선택해 주시면 맞춤 달러연금 설계안을 안내해 드립니다.
+          희망 조건을 남겨주시면 1:1 재무컨설팅으로 달러연금 설계안을 안내해 드립니다.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-5" noValidate>
@@ -217,7 +217,7 @@ const LeadForm = forwardRef<HTMLElement, LeadFormProps>(({ campaign, onSuccess }
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-800">주요 목표 선택</label>
+            <label className="block text-xs font-bold text-slate-800">관심 목적</label>
             <div className="mt-1.5 grid grid-cols-2 gap-2">
               {PURPOSE_OPTIONS.map((item) => (
                 <button
@@ -237,7 +237,7 @@ const LeadForm = forwardRef<HTMLElement, LeadFormProps>(({ campaign, onSuccess }
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-800">안내 희망 시간대</label>
+            <label className="block text-xs font-bold text-slate-800">상담 희망 시간</label>
             <div className="mt-1.5 grid grid-cols-2 gap-2">
               {TIME_OPTIONS.map((item) => (
                 <button
@@ -328,18 +328,18 @@ const LeadForm = forwardRef<HTMLElement, LeadFormProps>(({ campaign, onSuccess }
             className="flex w-full items-center justify-center gap-2 rounded-2xl bg-amber-400 py-4 text-base font-extrabold text-slate-950 shadow-md transition hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting ? (
-              "플랜 요청 처리 중입니다..."
+              "상담 신청 접수 중입니다..."
             ) : (
               <>
                 <CheckCircle2 className="h-5 w-5" />
-                나의 10만 달러 플랜 알아보기
+                {campaign.ctaText}
               </>
             )}
           </button>
 
           <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
             <Lock className="h-3.5 w-3.5" />
-            <span>입력하신 정보는 달러자산 플랜 안내 목적으로만 안전하게 처리됩니다.</span>
+            <span>입력하신 정보는 1:1 달러자산 상담 목적으로만 안전하게 처리됩니다.</span>
           </div>
         </form>
       </div>

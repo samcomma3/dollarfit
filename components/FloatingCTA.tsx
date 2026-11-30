@@ -1,30 +1,29 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { RefObject, useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
 interface FloatingCTAProps {
-  targetRef: React.RefObject<HTMLElement | null>;
-  label: string;
-  onClick: () => void;
-  hidden?: boolean;
+  ctaLabel?: string;
+  targetRef?: RefObject<HTMLElement | null>;
+  onCtaClick: () => void;
 }
 
 export default function FloatingCTA({
+  ctaLabel = "내 맞춤 달러 플랜 무료 진단하기",
   targetRef,
-  label,
-  onClick,
-  hidden = false,
+  onCtaClick,
 }: FloatingCTAProps) {
-  const [isFormVisible, setIsFormVisible] = useState(false);
+  const [hiddenByForm, setHiddenByForm] = useState(false);
 
   useEffect(() => {
-    const el = targetRef.current;
+    const el = targetRef?.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsFormVisible(entry.isIntersecting);
+      (entries) => {
+        const isIntersecting = entries.some((entry) => entry.isIntersecting);
+        setHiddenByForm(isIntersecting);
       },
       { threshold: 0.15 }
     );
@@ -33,18 +32,18 @@ export default function FloatingCTA({
     return () => observer.disconnect();
   }, [targetRef]);
 
-  if (hidden || isFormVisible) return null;
+  if (hiddenByForm) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/80 bg-white/95 px-4 py-3 backdrop-blur-md">
-      <div className="mx-auto max-w-xl">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-slate-950/95 px-4 py-3 shadow-2xl backdrop-blur">
+      <div className="mx-auto max-w-3xl">
         <button
           type="button"
-          onClick={onClick}
-          className="flex w-full items-center justify-center gap-1.5 rounded-2xl bg-slate-950 py-3.5 text-sm font-extrabold text-amber-400 shadow-lg transition hover:bg-slate-900 active:scale-[0.99]"
+          onClick={onCtaClick}
+          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-amber-400 px-5 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg transition hover:bg-amber-300 active:scale-[0.99] sm:text-base"
         >
-          <span>{label}</span>
-          <ArrowUpRight className="h-4 w-4" />
+          <span>{ctaLabel}</span>
+          <ArrowUpRight className="h-5 w-5 shrink-0" />
         </button>
       </div>
     </div>
