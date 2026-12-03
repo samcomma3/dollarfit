@@ -132,7 +132,7 @@ export async function POST(req: NextRequest) {
     const payload: LeadPayload = {
       name: (body.name ?? "").trim(),
       phone: validation.normalizedPhone,
-      gender: body.gender ?? "",
+      gender: body.gender as "남성" | "여성",
       birthDate: (body.birthDate ?? "").trim(),
       monthlyBudget: (body.monthlyBudget ?? "").trim(),
       paymentPeriod: (body.paymentPeriod ?? "").trim(),
