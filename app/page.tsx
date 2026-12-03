@@ -1,8 +1,9 @@
 "use client";
 
-import { Suspense, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getCampaignConfig } from "@/lib/campaigns";
+import { trackMetaPageView } from "@/lib/tracking";
 import Hero from "@/components/Hero";
 import Benefits from "@/components/Benefits";
 import LeadForm from "@/components/LeadForm";
@@ -25,6 +26,10 @@ function LandingContent() {
 
   const [submittedInfo, setSubmittedInfo] = useState<{ name: string; phone: string } | null>(null);
   const formRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    trackMetaPageView(process.env.NEXT_PUBLIC_META_PIXEL_ID);
+  }, []);
 
   function scrollToForm() {
     formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -101,13 +106,13 @@ function LandingContent() {
         <div className="mx-auto max-w-3xl space-y-2">
           <p className="font-bold text-slate-200">DollarFit | 달러연금 · 1:1 개인 재무컨설팅 안내</p>
           <p>
-            • 본 페이지는 달러 기반 연금·저축성 상품 및 1:1 개인 재무컨설팅 안내를 목적으로 제작되었습니다.
+- 본 페이지는 달러 기반 연금·저축성 상품 및 1:1 개인 재무컨설팅 안내를 목적으로 제작되었습니다.
           </p>
           <p>
-            • 외화(USD) 상품은 환율 변동에 따라 원화 환산 시 원금 손실이 발생할 수 있으며, 중도 해지 시 해약환급금이 납입 원금보다 적을 수 있습니다.
+- 외화(USD) 상품은 환율 변동에 따라 원화 환산 시 원금 손실이 발생할 수 있으며, 중도 해지 시 해약환급금이 납입 원금보다 적을 수 있습니다.
           </p>
           <p>
-            • 세제 혜택 및 비과세 적용 여부는 관련 세법 요건 충족 여부에 따라 달라지며, 가입 전 상품설명서와 약관을 반드시 확인하시기 바랍니다.
+- 세제 혜택 및 비과세 적용 여부는 관련 세법 요건 충족 여부에 따라 달라지며, 가입 전 상품설명서와 약관을 반드시 확인하시기 바랍니다.
           </p>
         </div>
       </footer>

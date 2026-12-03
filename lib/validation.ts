@@ -1,8 +1,8 @@
 export interface LeadPayload {
   name: string;
   phone: string;
-  gender?: "남성" | "여성" | "";
-  birthDate?: string;
+  gender: "남성" | "여성";
+  birthDate: string;
   monthlyBudget?: string;
   paymentPeriod?: string;
   purpose?: string;
@@ -50,6 +50,33 @@ export function formatPhoneInput(rawValue: string): string {
   return `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7)}`;
 }
 
+export function isValidBirthDate(rawBirthDate: string): boolean {
+  const digits = rawBirthDate.replace(/\D/g, "");
+
+  if (digits.length === 8) {
+    const year = Number(digits.slice(0, 4));
+    const month = Number(digits.slice(4, 6));
+    const day = Number(digits.slice(6, 8));
+    if (year < 1920 || year > 2020 || month < 1 || month > 12 || day < 1 || day > 31) {
+      return false;
+    }
+    const date = new Date(year, month - 1, day);
+    return (
+      date.getFullYear() === year &&
+      date.getMonth() === month - 1 &&
+      date.getDate() === day
+    );
+  }
+
+  if (digits.length === 6) {
+    const month = Number(digits.slice(2, 4));
+    const day = Number(digits.slice(4, 6));
+    return month >= 1 && month <= 12 && day >= 1 && day <= 31;
+  }
+
+  return false;
+}
+
 export function validateLeadPayload(data: Partial<LeadPayload>): ValidationResult {
   const name = (data.name ?? "").trim();
   if (!name || name.length < 2 || name.length > 30) {
@@ -59,6 +86,15 @@ export function validateLeadPayload(data: Partial<LeadPayload>): ValidationResul
   const digits = normalizePhone(data.phone ?? "");
   if (!isValidKoreanMobile(digits)) {
     return { valid: false, message: "010으로 시작하는 11자리 휴대폰 번호를 입력해 주세요." };
+  }
+
+  if (data.gender !== "남성" && data.gender !== "여성") {
+    return { valid: false, message: "성별을 선택해 주세요." };
+  }
+
+  const birthDate = (data.birthDate ?? "").trim();
+  if (!birthDate || !isValidBirthDate(birthDate)) {
+    return { valid: false, message: "생년월일을 정확히 입력해 주세요. (예: 19820514)" };
   }
 
   if (!data.consentPrivacy) {

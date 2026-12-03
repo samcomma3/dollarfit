@@ -22,6 +22,30 @@ const PURPOSE_OPTIONS = [
 ];
 const TIME_OPTIONS = ["오전 (09~12시)", "오후 (12~18시)", "저녁 (18~21시)", "언제나 가능"];
 
+function isValidBirthDate(value: string): boolean {
+  const digits = value.replace(/\D/g, "");
+  if (digits.length === 8) {
+    const year = Number(digits.slice(0, 4));
+    const month = Number(digits.slice(4, 6));
+    const day = Number(digits.slice(6, 8));
+    if (year < 1920 || year > 2015 || month < 1 || month > 12 || day < 1 || day > 31) {
+      return false;
+    }
+    const date = new Date(year, month - 1, day);
+    return (
+      date.getFullYear() === year &&
+      date.getMonth() === month - 1 &&
+      date.getDate() === day
+    );
+  }
+  if (digits.length === 6) {
+    const month = Number(digits.slice(2, 4));
+    const day = Number(digits.slice(4, 6));
+    return month >= 1 && month <= 12 && day >= 1 && day <= 31;
+  }
+  return false;
+}
+
 const LeadForm = forwardRef<HTMLElement, LeadFormProps>(({ campaign, onSuccess }, ref) => {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -45,6 +69,36 @@ const LeadForm = forwardRef<HTMLElement, LeadFormProps>(({ campaign, onSuccess }
     if (isSubmitting) return;
 
     setErrorMessage(null);
+
+    const trimmedName = name.trim();
+    const trimmedPhone = phone.trim();
+    const trimmedBirth = birthDate.trim();
+
+    if (!trimmedName) {
+      setErrorMessage("성함을 입력해 주세요.");
+      return;
+    }
+
+    if (trimmedPhone.replace(/\D/g, "").length < 10) {
+      setErrorMessage("휴대폰 번호를 정확히 입력해 주세요.");
+      return;
+    }
+
+    if (!gender) {
+      setErrorMessage("성별을 선택해 주세요.");
+      return;
+    }
+
+    if (!trimmedBirth || !isValidBirthDate(trimmedBirth)) {
+      setErrorMessage("생년월일 8자리를 정확히 입력해 주세요. (예: 19820514)");
+      return;
+    }
+
+    if (!consentPrivacy || !consentThirdParty) {
+      setErrorMessage("필수 개인정보 수집·이용 및 제3자 제공에 모두 동의해 주세요.");
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
@@ -53,10 +107,10 @@ const LeadForm = forwardRef<HTMLElement, LeadFormProps>(({ campaign, onSuccess }
       const nowIso = new Date().toISOString();
 
       const payload: LeadPayload = {
-        name: name.trim(),
-        phone: phone.trim(),
+        name: trimmedName,
+        phone: trimmedPhone,
         gender,
-        birthDate: birthDate.trim(),
+        birthDate: trimmedBirth,
         monthlyBudget,
         paymentPeriod,
         purpose,
@@ -89,7 +143,7 @@ const LeadForm = forwardRef<HTMLElement, LeadFormProps>(({ campaign, onSuccess }
       }
 
       trackMetaLead(process.env.NEXT_PUBLIC_META_PIXEL_ID, eventId);
-      onSuccess(name.trim(), phone.trim());
+      onSuccess(trimmedName, trimmedPhone);
     } catch {
       setErrorMessage("네트워크 연결이 불안정합니다. 잠시 후 다시 시도해 주세요.");
       setIsSubmitting(false);
@@ -143,13 +197,15 @@ const LeadForm = forwardRef<HTMLElement, LeadFormProps>(({ campaign, onSuccess }
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-bold text-slate-800">성별</label>
+              <label className="block text-xs font-bold text-slate-800">
+                성별 <span className="text-rose-600">*</span>
+              </label>
               <div className="mt-1.5 grid grid-cols-2 gap-2">
                 {(["남성", "여성"] as const).map((g) => (
                   <button
                     key={g}
                     type="button"
-                    onClick={() => setGender(gender === g ? "" : g)}
+                    onClick={() => setGender(g)}
                     className={`rounded-xl border py-2.5 text-xs font-bold transition ${
                       gender === g
                         ? "border-slate-900 bg-slate-900 text-white"
@@ -163,21 +219,26 @@ const LeadForm = forwardRef<HTMLElement, LeadFormProps>(({ campaign, onSuccess }
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-800">생년월일 (선택)</label>
+              <label className="block text-xs font-bold text-slate-800">
+                생년월일 <span className="text-rose-600">*</span>
+              </label>
               <input
                 type="text"
                 inputMode="numeric"
+                required
                 value={birthDate}
-                onChange={(e) => setBirthDate(e.target.value)}
+                onChange={(e) => setBirthDate(e.target.value.replace(/\D/g, "").slice(0, 8))}
                 placeholder="예: 19820514"
-                maxLength={10}
+                maxLength={8}
                 className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-slate-900 focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-800">희망 월 납입금액</label>
+            <label className="block text-xs font-bold text-slate-800">
+              희망 월 납입금액 <span className="text-rose-600">*</span>
+            </label>
             <div className="mt-1.5 grid grid-cols-3 gap-2">
               {BUDGET_OPTIONS.map((item) => (
                 <button
@@ -197,7 +258,9 @@ const LeadForm = forwardRef<HTMLElement, LeadFormProps>(({ campaign, onSuccess }
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-800">희망 납입기간</label>
+            <label className="block text-xs font-bold text-slate-800">
+              희망 납입기간 <span className="text-rose-600">*</span>
+            </label>
             <div className="mt-1.5 grid grid-cols-4 gap-2">
               {PERIOD_OPTIONS.map((item) => (
                 <button
@@ -217,7 +280,9 @@ const LeadForm = forwardRef<HTMLElement, LeadFormProps>(({ campaign, onSuccess }
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-800">관심 목적</label>
+            <label className="block text-xs font-bold text-slate-800">
+              관심 목적 <span className="text-rose-600">*</span>
+            </label>
             <div className="mt-1.5 grid grid-cols-2 gap-2">
               {PURPOSE_OPTIONS.map((item) => (
                 <button
@@ -237,7 +302,9 @@ const LeadForm = forwardRef<HTMLElement, LeadFormProps>(({ campaign, onSuccess }
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-800">상담 희망 시간</label>
+            <label className="block text-xs font-bold text-slate-800">
+              상담 희망 시간 <span className="text-rose-600">*</span>
+            </label>
             <div className="mt-1.5 grid grid-cols-2 gap-2">
               {TIME_OPTIONS.map((item) => (
                 <button
